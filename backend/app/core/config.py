@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    app_name: str = "AIC RAISE Executive Email Intelligence"
+    app_name: str = "MAILI - Email Intelligence"
     app_env: Literal["development", "staging", "production", "test"] = "development"
     debug: bool = False
     secret_key: str = Field(default="dev-only-insecure-secret-key-replace-in-prod")
