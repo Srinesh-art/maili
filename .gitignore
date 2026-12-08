@@ -29,4 +29,4 @@ Thumbs.db
 
 # Local backups and secrets
 .backups/
-
+backups/

@@ -6,9 +6,9 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AIC RAISE | Executive Email Intelligence",
+  title: "MAILI | Executive Intelligence",
   description:
-    "Event-driven AI Executive Assistant for Gmail, Commitments, Decisions, and Google Calendar",
+    "AI-powered executive assistant for Gmail, commitments, decisions, and Google Calendar",
 };
 
 export default function RootLayout({

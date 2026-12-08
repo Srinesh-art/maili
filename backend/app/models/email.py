@@ -82,6 +82,8 @@ class EmailCategory(Base, TimestampMixin):
     name: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     category_label: Mapped[str] = mapped_column("outlook_category_name", String(120), nullable=False)
     category_color: Mapped[str] = mapped_column("outlook_color", String(40), default="preset0", nullable=False)
+    target_folder: Mapped[Optional[str]] = mapped_column(String(120), nullable=True)
+    auto_move_enabled: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     description: Mapped[str] = mapped_column(String(500), default="", nullable=False)
 
 

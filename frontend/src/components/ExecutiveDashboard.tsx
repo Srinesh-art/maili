@@ -49,7 +49,7 @@ type TabId =
   | "integrations";
 
 const SSE_URL =
-  process.env.NEXT_PUBLIC_SSE_URL || "http://localhost:8000/api/v1/events/stream";
+  process.env.NEXT_PUBLIC_SSE_URL || "/api/v1/events/stream";
 
 export function ExecutiveDashboard({
   user,

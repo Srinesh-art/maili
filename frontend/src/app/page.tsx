@@ -73,7 +73,7 @@ export default function HomePage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center text-sm text-slate-400">
-        Initializing AIC RAISE Executive Intelligence...
+        Initializing MAILI Executive Intelligence...
       </div>
     );
   }
@@ -88,9 +88,9 @@ export default function HomePage() {
                 <ShieldCheck className="h-5 w-5" />
               </div>
               <div>
-                <h1 className="text-base font-semibold tracking-tight">AIC RAISE</h1>
+                <h1 className="text-base font-semibold tracking-tight">MAILI</h1>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Executive Email Intelligence
+                  Executive Intelligence
                 </p>
               </div>
             </div>
