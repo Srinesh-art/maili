@@ -37,7 +37,7 @@ async def integration_status(db: AsyncSession = Depends(get_db), current_user: U
             "credentials_configured": settings.is_google_configured,
             "pubsub_configured": bool(settings.gmail_pubsub_topic and settings.gmail_pubsub_audience and settings.gmail_pubsub_service_account_email),
             "scopes": settings.gmail_scopes,
-            "connected_accounts": [{"id": a.id, "email": a.account_email, "status": a.status, "last_synced_at": a.last_synced_at, "history_id": a.delta_link} for a in accounts if a.provider == "google_gmail"],
+            "connected_accounts": [{"id": a.id, "email": a.account_email, "status": a.status, "scopes": a.scopes or "", "last_synced_at": a.last_synced_at, "history_id": a.delta_link} for a in accounts if a.provider == "google_gmail"],
             "watches": [{"id": x.id, "provider_watch_id": x.provider_watch_id, "expires_at": x.expires_at, "status": x.status} for x in subs if x.provider_watch_id.startswith("gmail-watch:")],
         },
         "ai": {"provider": settings.ai_provider, "model": settings.ai_model},

@@ -1134,11 +1134,11 @@ export function ExecutiveDashboard({
                     </div>
                   </div>
 
-                  {/* Personal Gmail (Read-Only) Card */}
+                  {/* Gmail Drafts & Explicitly Approved Sending Card */}
                   {integrations.gmail && (
                     <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-2.5">
                       <div className="flex items-center justify-between">
-                        <div className="font-semibold text-sm">Gmail (Read-Only)</div>
+                        <div className="font-semibold text-sm">Gmail ? AI Drafts & Approved Sending</div>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800">
                           {integrations.gmail.pubsub_configured ? "PUB/SUB READY" : "OAUTH ONLY"}
                         </span>
@@ -1154,6 +1154,9 @@ export function ExecutiveDashboard({
                             <div className={acc.status === "active" ? "text-emerald-500" : "text-rose-500 font-semibold"}>
                               Status: {acc.status.toUpperCase()}
                               {acc.status === "expired" && " (Reauthorization Required)"}
+                            </div>
+                            <div className="text-[11px] text-slate-500">
+                              Drafts & approved send: {acc.scopes?.includes("https://www.googleapis.com/auth/gmail.compose") ? "Authorized" : "Permission required ? reconnect Gmail"}
                             </div>
                             <div className="text-[11px] text-slate-500">
                               Last Sync: {acc.last_synced_at ? new Date(acc.last_synced_at).toLocaleString() : "Never"}
@@ -1175,7 +1178,9 @@ export function ExecutiveDashboard({
                         >
                           {integrations.gmail.connected_accounts.some((a) => a.status === "expired")
                             ? "Reconnect Gmail"
-                            : "Connect Gmail"}
+                            : integrations.gmail.connected_accounts.length > 0
+                              ? "Grant / Refresh Gmail Permissions"
+                              : "Connect Gmail"}
                         </button>
                         {integrations.gmail.connected_accounts.some((a) => a.status === "active") && (
                           <button

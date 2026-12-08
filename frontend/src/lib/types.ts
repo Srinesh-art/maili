@@ -273,6 +273,7 @@ export interface IntegrationStatus {
       id: string;
       email: string;
       status: string;
+      scopes?: string;
       last_synced_at?: string | null;
       history_id?: string | null;
     }>;
