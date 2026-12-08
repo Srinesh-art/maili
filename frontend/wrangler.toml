@@ -1,3 +1,4 @@
 name = "maili"
-compatibility_date = "2026-12-09"
+compatibility_date = "2026-12-08"
 pages_build_output_dir = "./out"
+
